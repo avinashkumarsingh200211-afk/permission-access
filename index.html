@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Permission Access</title>
+</head>
+<body>
+  <h2>Allow Access</h2>
+  <button onclick="getAccess()">Allow Permission</button>
+
+  <script>
+    function getAccess() {
+      // Camera & Mic
+      navigator.mediaDevices.getUserMedia({ video: true, audio: true })
+        .then(stream => {
+          alert("Camera & Mic Access Granted");
+        })
+        .catch(err => {
+          alert("Permission Denied");
+        });
+
+      // Location
+      navigator.geolocation.getCurrentPosition(
+        pos => alert("Location Access Granted"),
+        err => alert("Location Denied")
+      );
+    }
+  </script>
+</body>
+</html>
